@@ -24,29 +24,6 @@ body {
   min-height: 100vh;
 }
 
-/* Tipografías: space  p.contenido , lora p.titulos y montserrat p.subtitulos */
-.space-grotesk-<uniquifier> {
-  font-family: "Space Grotesk", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: <weight>;
-  font-style: normal;
-}
-
-.lora-<uniquifier> {
-  font-family: "Lora", serif;
-  font-optical-sizing: auto;
-  font-weight: <weight>;
-  font-style: normal;
-}
-
-
-.montserrat-<uniquifier> {
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: <weight>;
-  font-style: normal;
-}
-
 h1 {
     font-size: 3rem;
     letter-spacing: -2px;
@@ -174,7 +151,7 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4rem; /* Espacio entre secciones */
+  gap: 10rem; /* Espacio entre secciones */
   padding: 20px;
 }
 
