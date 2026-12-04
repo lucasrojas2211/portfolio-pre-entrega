@@ -39,4 +39,20 @@ Para la construcción de la identidad visual de este portfolio y la sección "Me
 * [TikTok alemf - Exploración visual](https://www.tiktok.com/)
 
 ---
-*Desarrollado en La Plata, Buenos Aires.*
+
+# Portfolio & Tienda Tech — Lucas Rojas
+
+Proyecto integrador de desarrollo Frontend que combina un portfolio personal de servicios UX/UI, diseño multimedia y sonido con un catálogo dinámico de productos tecnológicos y carrito de compras persistente.
+
+## Funcionalidades principales
+- **Estructura semántica y diseño responsivo:** Maquetación en HTML5 y CSS3 con Flexbox y CSS Grid, paleta oscura con acentos cian (`#4cc9f0`) y tipografías de Google Fonts (*Space Grotesk*, *Lora* y *Montserrat*).
+- **Consumo de API REST:** Carga asíncrona de productos electrónicos mediante `fetch()` desde [FakeStoreAPI](https://fakestoreapi.com/) y renderizado dinámico en el DOM.
+- **Carrito de compras interactivo:** Permite añadir tanto servicios propios como productos del catálogo API, modificar cantidades (`+`/`-`), eliminar ítems, calcular totales en tiempo real y conservar el estado en `localStorage`.
+- **Formulario de contacto validado:** Validación de campos del lado del cliente con JavaScript previo al envío a Formspree.
+
+## Tecnologías utilizadas
+- HTML5
+- CSS3 (Flexbox, Grid, Media Queries)
+- JavaScript (ES6+, Fetch API, DOM, `localStorage`)
+- Git & GitHub Pages
+

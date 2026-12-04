@@ -200,3 +200,46 @@ if (btnComprar) {
 
 // Inicializar vista del carrito al cargar la página
 renderizarCarrito();
+// --- VALIDACIÓN DEL FORMULARIO DE CONTACTO ---
+const formContacto = document.getElementById("form-contacto");
+
+if (formContacto) {
+  let feedbackForm = document.getElementById("form-feedback");
+  if (!feedbackForm) {
+    feedbackForm = document.createElement("p");
+    feedbackForm.id = "form-feedback";
+    feedbackForm.className = "mensaje-feedback";
+    formContacto.appendChild(feedbackForm);
+  }
+
+  formContacto.addEventListener("submit", (e) => {
+    const nombre = document.getElementById("nombre").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const mensaje = document.getElementById("mensaje").value.trim();
+    const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (nombre.length < 2) {
+      e.preventDefault();
+      feedbackForm.textContent = "Por favor, ingresá tu nombre completo (mínimo 2 caracteres).";
+      feedbackForm.className = "mensaje-feedback msg-error";
+      return;
+    }
+
+    if (!regexEmail.test(email)) {
+      e.preventDefault();
+      feedbackForm.textContent = "Ingresá un correo electrónico válido (ej: usuario@dominio.com).";
+      feedbackForm.className = "mensaje-feedback msg-error";
+      return;
+    }
+
+    if (mensaje.length < 10) {
+      e.preventDefault();
+      feedbackForm.textContent = "Escribí una consulta de al menos 10 caracteres.";
+      feedbackForm.className = "mensaje-feedback msg-error";
+      return;
+    }
+
+    feedbackForm.textContent = "Validación correcta. Enviando consulta...";
+    feedbackForm.className = "mensaje-feedback msg-exito";
+  });
+}
