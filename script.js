@@ -52,3 +52,151 @@ function renderizarProductosAPI(productos) {
 }
 
 cargarProductosAPI();
+// --- LÓGICA DEL CARRITO DE COMPRAS + LOCALSTORAGE ---
+const STORAGE_KEY = "carrito_lucas_portfolio";
+let carrito = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+const listaCarrito = document.getElementById("lista-carrito");
+const carritoVacio = document.getElementById("carrito-vacio");
+const totalCarrito = document.getElementById("total-carrito");
+const contadorCarrito = document.getElementById("contador-carrito");
+const btnVaciar = document.getElementById("btn-vaciar");
+const btnComprar = document.getElementById("btn-comprar");
+const mensajeCompra = document.getElementById("mensaje-compra");
+
+function guardarCarrito() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(carrito));
+}
+
+function agregarAlCarrito(id, title, price) {
+  const existente = carrito.find((item) => item.id === id);
+
+  if (existente) {
+    existente.cantidad += 1;
+  } else {
+    carrito.push({
+      id,
+      title,
+      price: Number(price),
+      cantidad: 1,
+    });
+  }
+
+  guardarCarrito();
+  renderizarCarrito();
+}
+
+function cambiarCantidad(id, delta) {
+  const item = carrito.find((prod) => prod.id === id);
+  if (!item) return;
+
+  item.cantidad += delta;
+
+  if (item.cantidad <= 0) {
+    carrito = carrito.filter((prod) => prod.id !== id);
+  }
+
+  guardarCarrito();
+  renderizarCarrito();
+}
+
+function eliminarDelCarrito(id) {
+  carrito = carrito.filter((prod) => prod.id !== id);
+  guardarCarrito();
+  renderizarCarrito();
+}
+
+function renderizarCarrito() {
+  if (!listaCarrito) return;
+
+  listaCarrito.innerHTML = "";
+
+  if (carrito.length === 0) {
+    carritoVacio.style.display = "block";
+  } else {
+    carritoVacio.style.display = "none";
+
+    carrito.forEach((item) => {
+      const li = document.createElement("li");
+      li.classList.add("carrito-item");
+
+      const subtotal = (item.price * item.cantidad).toFixed(2);
+
+      li.innerHTML = `
+        <div class="carrito-item-info">
+          <strong>${item.title}</strong>
+          <span>USD $${item.price.toFixed(2)} x ${item.cantidad} = USD $${subtotal}</span>
+        </div>
+        <div class="carrito-controles">
+          <button type="button" class="btn-mini" data-accion="restar" data-id="${item.id}" aria-label="Restar unidad">-</button>
+          <span>${item.cantidad}</span>
+          <button type="button" class="btn-mini" data-accion="sumar" data-id="${item.id}" aria-label="Sumar unidad">+</button>
+          <button type="button" class="btn-mini btn-eliminar" data-accion="eliminar" data-id="${item.id}" aria-label="Eliminar producto">X</button>
+        </div>
+      `;
+
+      listaCarrito.appendChild(li);
+    });
+  }
+
+  const totalUnidades = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+  const totalMonto = carrito.reduce((acc, item) => acc + item.price * item.cantidad, 0);
+
+  if (contadorCarrito) contadorCarrito.textContent = totalUnidades;
+  if (totalCarrito) totalCarrito.textContent = totalMonto.toFixed(2);
+}
+
+// Delegación de eventos para botones "Añadir al carrito" (servicios fijos + API)
+document.addEventListener("click", (e) => {
+  const btnAgregar = e.target.closest(".btn-agregar");
+  if (btnAgregar) {
+    const { id, title, price } = btnAgregar.dataset;
+    agregarAlCarrito(id, title, price);
+    if (mensajeCompra) {
+      mensajeCompra.textContent = "";
+      mensajeCompra.className = "mensaje-feedback";
+    }
+    return;
+  }
+
+  const btnControl = e.target.closest("[data-accion]");
+  if (btnControl) {
+    const { accion, id } = btnControl.dataset;
+    if (accion === "sumar") cambiarCantidad(id, 1);
+    if (accion === "restar") cambiarCantidad(id, -1);
+    if (accion === "eliminar") eliminarDelCarrito(id);
+  }
+});
+
+if (btnVaciar) {
+  btnVaciar.addEventListener("click", () => {
+    carrito = [];
+    guardarCarrito();
+    renderizarCarrito();
+    if (mensajeCompra) {
+      mensajeCompra.textContent = "El carrito fue vaciado.";
+      mensajeCompra.className = "mensaje-feedback";
+    }
+  });
+}
+
+if (btnComprar) {
+  btnComprar.addEventListener("click", () => {
+    if (!mensajeCompra) return;
+
+    if (carrito.length === 0) {
+      mensajeCompra.textContent = "Agregá al menos un producto o servicio antes de finalizar.";
+      mensajeCompra.className = "mensaje-feedback msg-error";
+      return;
+    }
+
+    carrito = [];
+    guardarCarrito();
+    renderizarCarrito();
+    mensajeCompra.textContent = "¡Compra confirmada! Gracias por elegir Lucas Rojas Dev & Hardware.";
+    mensajeCompra.className = "mensaje-feedback msg-exito";
+  });
+}
+
+// Inicializar vista del carrito al cargar la página
+renderizarCarrito();
