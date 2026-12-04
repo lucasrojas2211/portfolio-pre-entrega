@@ -7,12 +7,16 @@
     <title>Lucas Rojas CV- Potfolio</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="style.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet"/>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-</head>
+   
+    <meta name="description" content="Portfolio y tienda de servicios UX/UI, Frontend y equipamiento tecnológico de Lucas Rojas." />
+    <meta name="keywords" content="UX/UI, Frontend, Diseño Multimedia, Hardware, Lucas Rojas" />
+
+  </head>
 
   <body >
     <div class="fondo-base"></div>
@@ -49,14 +53,14 @@
 
 
 
-        <nav class="barra-nav">
-
-            <div class="action-menu">
-                <button class="btn">// SERVICIOS_Y_PRODUCTOS</button>
-                <button class="btn">// INICIAR-CONTACTO</button>
-                <button class="btn">// INICIAR-CONTACTO</button>
-            
-                
+<nav class="barra-nav" aria-label="Navegación principal">
+            <ul class="action-menu">
+                <li><a href="#productos" class="btn">// SERVICIOS</a></li>
+                <li><a href="#tienda-api" class="btn">// TIENDA_TECH</a></li>
+                <li><a href="#resenas" class="btn">// RESEÑAS</a></li>
+                <li><a href="#contactar" class="btn">// CONTACTO</a></li>
+                <li><a href="#carrito" class="btn">// CARRITO (<span id="contador-carrito">0</span>)</a></li>
+            </ul>
         </nav>
         </div>
         
@@ -77,6 +81,8 @@
             <div class="card-info">
               <h3>Media Visuals</h3>
               <p>Exploración audiovisual, diseño estético Dark Deco y desarrollo conceptual.</p>
+              <p class="precio">USD $150.00</p>
+              <button type="button" class="btn btn-agregar" data-id="srv-1" data-title="Media Visuals" data-price="150">Añadir al carrito</button>
             </div>
           </article>
 
@@ -85,6 +91,8 @@
             <div class="card-info">
               <h3>Interfaces UX/UI</h3>
               <p>Diseño de sistemas, flujos de usuario y prototipado enfocado en accesibilidad web.</p>
+              <p class="precio">USD $200.00</p>
+              <button type="button" class="btn btn-agregar" data-id="srv-2" data-title="Interfaces UX/UI" data-price="200">Añadir al carrito</button>
             </div>
           </article>
 
@@ -93,6 +101,8 @@
             <div class="card-info">
               <h3>Alquiler de Hardware</h3>
               <p>Provisión de sonido activo, configuración técnica y Music Selector a medida.</p>
+              <p class="precio">USD $250.00</p>
+              <button type="button" class="btn btn-agregar" data-id="srv-3" data-title="Alquiler de Hardware" data-price="250">Añadir al carrito</button>
             </div>
           </article>
         </div>
@@ -106,6 +116,28 @@
           <div class="resena-item">"Excelente calidad de sonido en el set B2B." - Pili</div>
           <div class="resena-item">"La interfaz de SIGEP quedó impecable y muy intuitiva." - Noe</div>
           <div class="resena-item">"Instalación visual perfecta para el evento." - Operación Dancer</div>
+        </div>
+      </section>
+      <!-- seccion tienda api -->
+      <section id="tienda-api">
+        <h2 class="subtitulo">// CATÁLOGO_TECH_API</h2>
+        <div id="productos-container" class="productos-flex"></div>
+      </section>
+
+      <!-- seccion carrito -->
+      <section id="carrito">
+        <h2 class="subtitulo">// CARRITO_DE_COMPRAS</h2>
+        <div class="carrito-box">
+          <ul id="lista-carrito" class="lista-carrito"></ul>
+          <p id="carrito-vacio" class="carrito-vacio">Tu carrito está vacío.</p>
+          <div class="carrito-resumen">
+            <p class="carrito-total">Total: $<span id="total-carrito">0.00</span></p>
+            <div class="carrito-acciones">
+              <button type="button" id="btn-vaciar" class="btn btn-secundario">Vaciar carrito</button>
+              <button type="button" id="btn-comprar" class="btn">Finalizar compra</button>
+            </div>
+          </div>
+          <p id="mensaje-compra" class="mensaje-feedback"></p>
         </div>
       </section>
 
@@ -124,7 +156,7 @@
             <label for="email">Email:</label>
             <input type="email" name="email" id="email" maxlength="50" placeholder="ej:usuario@email.com" required >
 
-            <label for="mensaje"> Cnsulta:</label>
+            <label for="mensaje"> Consulta:</label>
             <textarea name="mensaje" id="mensaje" maxlength="300" rows="10" cols="50"></textarea>
           </fieldset>
 
